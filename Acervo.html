@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AmorStory ❤️ - Sua História de Amor</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', -apple-system, sans-serif; }
+
+  :root {
+    --primary: #ff2d55;
+    --secondary: #ff6b9d;
+    --accent: #c9184a;
+    --dark: #1a0a14;
+    --light: #fff5f8;
+    --gradient: linear-gradient(135deg, #ff2d55 0%, #ff6b9d 50%, #c9184a 100%);
+    --gradient-soft: linear-gradient(135deg, #fff0f5 0%, #ffe0eb 100%);
+  }
+
+  body { background: var(--light); min-height: 100vh; color: var(--dark); overflow-x: hidden; }
+
+  /* ===== FLOATING HEARTS BG ===== */
+  .hearts-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+  .heart-float { position: absolute; color: rgba(255, 45, 85, 0.08); font-size: 2rem; animation: floatUp linear infinite; }
+  @keyframes floatUp {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; } 90% { opacity: 1; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center;
+    position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 30px rgba(255, 45, 85, 0.1);
+    border-bottom: 1px solid rgba(255, 45, 85, 0.1);
+  }
+  .logo {
+    font-size: 1.8rem; font-weight: 800; background: var(--gradient);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    display: flex; align-items: center; gap: 0.3rem; cursor: pointer; animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+
+  .nav-buttons { display: flex; gap: 0.8rem; align-items: center; }
+
+  .btn {
+    padding: 0.7rem 1.5rem; border: none; border-radius: 50px; font-weight: 600; cursor: pointer;
+    transition: all 0.3s ease; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 0.4rem;
+  }
+  .btn-primary { background: var(--gradient); color: white; box-shadow: 0 4px 15px rgba(255, 45, 85, 0.4); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(255, 45, 85, 0.6); }
+  .btn-ghost { background: transparent; color: var(--primary); border: 2px solid rgba(255, 45, 85, 0.3); }
+  .btn-ghost:hover { background: rgba(255, 45, 85, 0.05); border-color: var(--primary); }
+
+  /* ===== HERO ===== */
+  .hero { position: relative; z-index: 1; text-align: center; padding: 4rem 2rem 2rem; max-width: 900px; margin: 0 auto; }
+  .hero h1 {
+    font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 900; line-height: 1.15; margin-bottom: 1rem;
+    background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; animation: fadeUp 0.8s ease;
+  }
+  .hero p { font-size: 1.2rem; color: #6b4a58; margin-bottom: 2rem; animation: fadeUp 1s ease; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ===== EDITOR ===== */
+  .editor-container { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+  .story-card {
+    background: white; border-radius: 24px; padding: 2rem; box-shadow: 0 20px 60px rgba(255, 45, 85, 0.15);
+    border: 1px solid rgba(255, 45, 85, 0.1); animation: fadeUp 1.2s ease;
+  }
+  .field-group { margin-bottom: 1.5rem; }
+  .field-group label {
+    display: block; font-weight: 700; margin-bottom: 0.5rem; color: var(--accent);
+    font-size: 0.9rem; letter-spacing: 0.5px; text-transform: uppercase;
+  }
+  .field-group input, .field-group textarea {
+    width: 100%; padding: 1rem 1.2rem; border: 2px solid #ffe0eb; border-radius: 14px;
+    font-size: 1rem; font-family: inherit; transition: all 0.3s ease; background: var(--light);
+    color: var(--dark); resize: vertical;
+  }
+  .field-group input:focus, .field-group textarea:focus {
+    outline: none; border-color: var(--secondary); background: white;
+    box-shadow: 0 0 0 4px rgba(255, 107, 157, 0.15); transform: translateY(-1px);
+  }
+  .field-group textarea { min-height: 200px; line-height: 1.7; font-family: 'Georgia', serif; }
+
+  .editor-toolbar { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .tool-btn {
+    padding: 0.6rem 1rem; background: var(--light); border: 2px solid #ffe0eb; border-radius: 12px;
+    cursor: pointer; font-size: 0.9rem; transition: all 0.2s; font-weight: 600; color: var(--accent);
+  }
+  .tool-btn:hover { background: #ffe0eb; transform: translateY(-2px); }
+
+  .char-count { text-align: right; font-size: 0.8rem; color: #b08898; margin-top: 0.5rem; }
+  .action-bar { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
+  .btn-large { padding: 1rem 2.5rem; font-size: 1.05rem; border-radius: 50px; font-weight: 700; letter-spacing: 0.5px; }
+
+  .mood-selector { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+  .mood-chip {
+    padding: 0.6rem 1.1rem; background: var(--light); border: 2px solid #ffe0eb; border-radius: 50px;
+    cursor: pointer; font-size: 0.9rem; transition: all 0.3s; font-weight: 600; user-select: none;
+  }
+  .mood-chip:hover { transform: translateY(-2px); }
+  .mood-chip.selected {
+    background: var(--gradient); color: white; border-color: transparent;
+    box-shadow: 0 4px 15px rgba(255, 45, 85, 0.4); transform: scale(1.05);
+  }
+
+  /* ===== GALLERY ===== */
+  .gallery-section { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  .section-title {
+    text-align: center; font-size: 2rem; font-weight: 800; margin-bottom: 2rem;
+    background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .stories-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+  .story-item {
+    background: white; border-radius: 20px; padding: 1.8rem; box-shadow: 0 10px 30px rgba(255, 45, 85, 0.1);
+    border: 1px solid rgba(255, 45, 85, 0.08); transition: all 0.3s ease; cursor: pointer;
+    position: relative; overflow: hidden; animation: fadeUp 0.6s ease;
+  }
+  .story-item::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: var(--gradient);
+    transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease;
+  }
+  .story-item:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(255, 45, 85, 0.25); }
+  .story-item:hover::before { transform: scaleX(1); }
+
+  .story-mood {
+    display: inline-block; padding: 0.3rem 0.8rem; background: var(--gradient-soft); border-radius: 50px;
+    font-size: 0.75rem; font-weight: 700; color: var(--accent); margin-bottom: 0.8rem;
+  }
+  .story-item h3 { font-size: 1.3rem; margin-bottom: 0.8rem; color: var(--dark); font-weight: 800; }
+  .story-item .excerpt {
+    color: #6b4a58; line-height: 1.6; font-size: 0.95rem; display: -webkit-box;
+    -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+    font-family: 'Georgia', serif; margin-bottom: 1rem;
+  }
+  .story-meta {
+    display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem;
+    color: #b08898; padding-top: 1rem; border-top: 1px solid #ffe0eb;
+  }
+  .story-actions { display: flex; gap: 0.5rem; }
+  .icon-btn {
+    background: none; border: none; cursor: pointer; font-size: 1.1rem; padding: 0.3rem;
+    transition: transform 0.2s; border-radius: 8px;
+  }
+  .icon-btn:hover { transform: scale(1.25); }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(26, 10, 20, 0.7); backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px); z-index: 1000; display: none; align-items: center;
+    justify-content: center; padding: 1.5rem; animation: fadeIn 0.3s ease;
+  }
+  .modal-overlay.active { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .modal {
+    background: white; border-radius: 24px; max-width: 700px; width: 100%; max-height: 85vh;
+    overflow-y: auto; padding: 2.5rem; position: relative; animation: scaleIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes scaleIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .modal-close {
+    position: absolute; top: 1rem; right: 1rem; background: var(--light); border: none;
+    width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 1.2rem; transition: all 0.2s; z-index: 2;
+  }
+  .modal-close:hover { background: #ffe0eb; transform: rotate(90deg); }
+  .modal h2 {
+    font-size: 2rem; margin-bottom: 0.5rem; background: var(--gradient);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .modal-content {
+    font-family: 'Georgia', serif; line-height: 1.9; font-size: 1.05rem; color: #3d2530;
+    margin: 1.5rem 0; white-space: pre-wrap; min-height: 100px;
+  }
+  .modal-meta {
+    display: flex; justify-content: space-between; align-items: center; padding-top: 1.5rem;
+    border-top: 1px solid #ffe0eb; color: #b08898; font-size: 0.9rem; flex-wrap: wrap; gap: 0.5rem;
+  }
+
+  /* ===== TOAST ===== */
+  .toast {
+    position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(200%);
+    background: var(--gradient); color: white; padding: 1rem 2rem; border-radius: 50px;
+    font-weight: 700; box-shadow: 0 10px 40px rgba(255, 45, 85, 0.5); z-index: 2000;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); display: flex; align-items: center; gap: 0.5rem;
+    max-width: 90vw; text-align: center;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  .empty-state { text-align: center; padding: 3rem; color: #b08898; grid-column: 1 / -1; }
+  .empty-state .big-heart { font-size: 4rem; animation: pulse 2s infinite; }
+
+  footer { text-align: center; padding: 2rem; color: #b08898; font-size: 0.9rem; position: relative; z-index: 1; }
+  footer .heart { color: var(--primary); animation: pulse 1.5s infinite; display: inline-block; }
+
+  /* ============================================ */
+  /* ===== ANIMAÇÃO DE CRIAÇÃO DE HISTÓRIA ===== */
+  /* ============================================ */
+  .creation-overlay {
+    position: fixed; inset: 0; z-index: 3000;
+    background: linear-gradient(135deg, #ff2d55 0%, #ff6b9d 50%, #c9184a 100%);
+    display: none; align-items: center; justify-content: center; flex-direction: column;
+    overflow: hidden;
+  }
+  .creation-overlay.active { display: flex; }
+
+  /* Corações explodindo */
+  .burst-heart {
+    position: absolute; font-size: 2rem; pointer-events: none;
+    animation: burstOut 1.8s ease-out forwards;
+    left: 50%; top: 50%;
+  }
+  @keyframes burstOut {
+    0% { transform: translate(-50%, -50%) scale(0) rotate(0deg); opacity: 1; }
+    60% { opacity: 1; }
+    100% {
+      transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.5) rotate(var(--rot));
+      opacity: 0;
+    }
+  }
+
+  /* Coração central pulsante */
+  .creation-heart {
+    font-size: 8rem; animation: heartBeat 0.8s ease-in-out infinite;
+    filter: drop-shadow(0 10px 40px rgba(0,0,0,0.3));
+    z-index: 2;
+  }
+  @keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.15); }
+    50% { transform: scale(1.05); }
+    75% { transform: scale(1.2); }
+  }
+
+  .creation-text {
+    color: white; font-size: 1.8rem; font-weight: 800; margin-top: 2rem; z-index: 2;
+    animation: fadeUp 0.6s ease; text-align: center; padding: 0 1rem;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+  .creation-subtext {
+    color: rgba(255,255,255,0.9); font-size: 1.1rem; margin-top: 0.8rem; z-index: 2;
+    animation: fadeUp 0.9s ease; text-align: center; padding: 0 1rem;
+  }
+
+  /* Partículas brilhantes */
+  .sparkle {
+    position: absolute; width: 8px; height: 8px; border-radius: 50%;
+    background: white; box-shadow: 0 0 15px 5px rgba(255,255,255,0.8);
+    animation: sparkleFloat 2s ease-out forwards;
+  }
+  @keyframes sparkleFloat {
+    0% { transform: scale(0); opacity: 1; }
+    50% { transform: scale(1.5); opacity: 1; }
+    100% { transform: scale(0) translate(var(--sx), var(--sy)); opacity: 0; }
+  }
+
+  /* Confete em forma de coração */
+  .confetti-heart {
+    position: absolute; top: -10%; font-size: 1.5rem;
+    animation: confettiFall linear forwards;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ============================================ */
+  /* ===== ANIMAÇÃO DENTRO DA HISTÓRIA ========= */
+  /* ============================================ */
+  .story-reading-mode {
+    position: fixed; inset: 0; z-index: 1500;
+    background: linear-gradient(160deg, #1a0a14 0%, #3d0d24 50%, #1a0a14 100%);
+    display: none; overflow-y: auto; padding: 0;
+  }
+  .story-reading-mode.active { display: block; }
+
+  .reading-stars {
+    position: fixed; inset: 0; pointer-events: none; overflow: hidden;
+  }
+  .reading-star {
+    position: absolute; width: 3px; height: 3px; background: white; border-radius: 50%;
+    animation: twinkle 3s ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.8); }
+  }
+
+  .reading-container {
+    position: relative; z-index: 2; max-width: 750px; margin: 0 auto;
+    padding: 3rem 1.5rem 4rem;
+  }
+
+  .reading-close {
+    position: fixed; top: 1.5rem; right: 1.5rem; z-index: 10;
+    background: rgba(255,255,255,0.15); backdrop-filter: blur(10px);
+    border: 2px solid rgba(255,255,255,0.3); color: white;
+    width: 48px; height: 48px; border-radius: 50%; cursor: pointer; font-size: 1.3rem;
+    transition: all 0.3s; display: flex; align-items: center; justify-content: center;
+  }
+  .reading-close:hover { background: rgba(255,255,255,0.3); transform: rotate(90deg); }
+
+  .reading-mood {
+    display: inline-block; padding: 0.4rem 1rem; background: rgba(255,107,157,0.25);
+    border: 1px solid rgba(255,107,157,0.5); border-radius: 50px; font-size: 0.85rem;
+    font-weight: 700; color: #ffb3d1; margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease;
+  }
+  .reading-title {
+    font-size: clamp(1.8rem, 5vw, 2.8rem); font-weight: 900; color: white;
+    line-height: 1.2; margin-bottom: 1rem;
+    background: linear-gradient(135deg, #ffb3d1, #ff6b9d, #ff2d55);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    animation: fadeUp 0.8s ease;
+  }
+  .reading-author {
+    color: #ffb3d1; font-size: 1rem; margin-bottom: 2.5rem;
+    animation: fadeUp 1s ease;
+  }
+
+  .reading-divider {
+    width: 80px; height: 3px; background: linear-gradient(90deg, transparent, #ff6b9d, transparent);
+    margin: 2rem auto; border-radius: 3px;
+    animation: expandWidth 1.2s ease;
+  }
+  @keyframes expandWidth {
+    from { width: 0; opacity: 0; }
+    to { width: 80px; opacity: 1; }
+  }
+
+  /* Texto letra por letra */
+  .reading-text {
+    font-family: 'Georgia', serif; font-size: 1.15rem; line-height: 2;
+    color: #f5e6ee; white-space: pre-wrap;
+  }
+  .reading-text .char {
+    opacity: 0;
+    animation: charFadeIn 0.05s ease forwards;
+    display: inline;
+  }
+  @keyframes charFadeIn {
+    from { opacity: 0; filter: blur(8px); }
+    to { opacity: 1; filter: blur(0); }
+  }
+
+  .reading-hearts-trail {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 5;
+    font-size: 2.5rem; opacity: 0.6;
+    animation: heartBeat 2s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .reading-end {
+    text-align: center; margin-top: 3rem; padding-top: 2rem;
+    border-top: 1px solid rgba(255,107,157,0.2);
+    opacity: 0; transition: opacity 1s ease;
+  }
+  .reading-end.show { opacity: 1; }
+  .reading-end .end-heart {
+    font-size: 3rem; animation: heartBeat 1.5s ease-in-out infinite;
+    display: inline-block; margin-bottom: 1rem;
+  }
+  .reading-end p { color: #ffb3d1; font-size: 1rem; }
+
+  /* Pétalas caindo no modo leitura */
+  .petal {
+    position: fixed; top: -5%; font-size: 1.2rem; z-index: 1;
+    animation: petalFall linear forwards;
+    pointer-events: none;
+  }
+  @keyframes petalFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* ===== SHARE MODAL ===== */
+  .share-modal-content { text-align: center; }
+  .share-link-box {
+    display: flex; gap: 0.5rem; margin: 1.5rem 0; background: var(--light);
+    border: 2px dashed #ffb3d1; border-radius: 14px; padding: 0.5rem;
+  }
+  .share-link-box input {
+    flex: 1; border: none; background: transparent; padding: 0.8rem; font-size: 0.85rem;
+    color: var(--dark); font-family: monospace;
+  }
+  .share-link-box input:focus { outline: none; }
+
+  .share-buttons { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1.5rem; }
+  .share-btn {
+    display: flex; align-items: center; justify-content: center; gap: 0.8rem;
+    padding: 1rem 1.5rem; border: none; border-radius: 14px; font-weight: 700;
+    font-size: 1rem; cursor: pointer; transition: all 0.3s; color: white;
+  }
+  .share-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.2); }
+  .share-btn.whatsapp { background: linear-gradient(135deg, #25d366, #128c7e); }
+  .share-btn.instagram { background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af, #515bd4); }
+  .share-btn.copy { background: var(--gradient); }
+  .share-btn.native { background: #333; }
+
+  .share-preview {
+    background: var(--gradient-soft); border-radius: 16px; padding: 1.5rem; margin-bottom: 1rem;
+    border: 2px solid #ffb3d1;
+  }
+  .share-preview .sp-mood {
+    font-size: 0.8rem; font-weight: 700; color: var(--accent); margin-bottom: 0.5rem;
+  }
+  .share-preview .sp-title {
+    font-size: 1.3rem; font-weight: 800; color: var(--dark); margin-bottom: 0.5rem;
+  }
+  .share-preview .sp-author { font-size: 0.9rem; color: #b08898; }
+
+  .shared-banner {
+    background: linear-gradient(135deg, #fff0f5, #ffe0eb);
+    border: 2px solid #ffb3d1; border-radius: 16px; padding: 1rem 1.5rem;
+    margin: 0 auto 1.5rem; max-width: 750px; text-align: center;
+    color: var(--accent); font-weight: 600; animation: fadeUp 0.5s ease;
+  }
+  .shared-banner a {
+    color: var(--primary); text-decoration: underline; cursor: pointer;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    header { padding: 0.8rem 1rem; }
+    .logo { font-size: 1.4rem; }
+    .nav-buttons .btn span { display: none; }
+    .story-card { padding: 1.5rem; }
+    .action-bar .btn { width: 100%; justify-content: center; }
+    .creation-heart { font-size: 5rem; }
+    .creation-text { font-size: 1.4rem; }
+    .reading-text { font-size: 1.05rem; line-height: 1.9; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hearts-bg" id="heartsBg"></div>
+
+<!-- Header -->
+<header>
+  <div class="logo" onclick="window.scrollTo({top:0, behavior:'smooth'})">💕 AmorStory</div>
+  <div class="nav-buttons">
+    <button class="btn btn-ghost" onclick="scrollToGallery()">📚 <span>Histórias</span></button>
+    <button class="btn btn-primary" onclick="focusEditor()">✍️ <span>Escrever</span></button>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <h1>Escreva a história<br>do seu amor ❤️</h1>
+  <p>Cada grande amor merece ser contado. Compartilhe o seu com o mundo.</p>
+</section>
+
+<!-- Shared Banner (quando vem de um link) -->
+<div id="sharedBannerContainer"></div>
+
+<!-- Editor -->
+<section class="editor-container" id="editor">
+  <div class="story-card">
+    <div class="field-group">
+      <label>💌 Título da história</label>
+      <input type="text" id="storyTitle" placeholder="Ex: O dia em que te conheci..." maxlength="80">
+    </div>
+
+    <div class="field-group">
+      <label>🌈 Qual é o clima da história?</label>
+      <div class="mood-selector" id="moodSelector">
+        <div class="mood-chip" data-mood="🌹 Romance">🌹 Romance</div>
+        <div class="mood-chip" data-mood="💔 Superação">💔 Superação</div>
+        <div class="mood-chip" data-mood="😂 Divertido">😂 Divertido</div>
+        <div class="mood-chip" data-mood="✨ Primeiro amor">✨ Primeiro amor</div>
+        <div class="mood-chip" data-mood="🔥 Paixão">🔥 Paixão</div>
+        <div class="mood-chip" data-mood="💍 Para sempre">💍 Para sempre</div>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>✍️ Sua história</label>
+      <div class="editor-toolbar">
+        <button class="tool-btn" onclick="insertText('❤️')">❤️</button>
+        <button class="tool-btn" onclick="insertText('💕')">💕</button>
+        <button class="tool-btn" onclick="insertText('💖')">💖</button>
+        <button class="tool-btn" onclick="insertText('💘')">💘</button>
+        <button class="tool-btn" onclick="insertText('🌹')">🌹</button>
+        <button class="tool-btn" onclick="insertText('✨')">✨</button>
+        <button class="tool-btn" onclick="insertText('💫')">💫</button>
+        <button class="tool-btn" onclick="insertText('💌')">💌</button>
+      </div>
+      <textarea id="storyText" placeholder="Era uma vez... conte cada detalhe desse amor que marcou sua vida. Como se conheceram? O que te fez apaixonar? Qual foi o momento mais especial?" maxlength="3000"></textarea>
+      <div class="char-count"><span id="charCount">0</span> / 3000 caracteres</div>
+    </div>
+
+    <div class="field-group">
+      <label>👤 Seu nome (opcional)</label>
+      <input type="text" id="authorName" placeholder="Como podemos te chamar?" maxlength="40">
+    </div>
+
+    <div class="action-bar">
+      <button class="btn btn-primary btn-large" onclick="saveStory()">💾 Salvar História</button>
+      <button class="btn btn-ghost btn-large" onclick="clearEditor()">🗑️ Limpar</button>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section class="gallery-section" id="gallery">
+  <h2 class="section-title">📖 Histórias Compartilhadas</h2>
+  <div class="stories-grid" id="storiesGrid"></div>
+</section>
+
+<!-- Modal Padrão -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalIfOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ===== ANIMAÇÃO DE CRIAÇÃO ===== -->
+<div class="creation-overlay" id="creationOverlay">
+  <div class="creation-heart">❤️</div>
+  <div class="creation-text">História criada com amor!</div>
+  <div class="creation-subtext">Preparando algo especial para você... 💝</div>
+</div>
+
+<!-- ===== MODO LEITURA ANIMADO ===== -->
+<div class="story-reading-mode" id="storyReadingMode">
+  <div class="reading-stars" id="readingStars"></div>
+  <button class="reading-close" onclick="closeReadingMode()">✕</button>
+  <div class="reading-container">
+    <span class="reading-mood" id="readMood"></span>
+    <h1 class="reading-title" id="readTitle"></h1>
+    <p class="reading-author" id="readAuthor"></p>
+    <div class="reading-divider"></div>
+    <div class="reading-text" id="readText"></div>
+    <div class="reading-end" id="readEnd">
+      <div class="end-heart">💖</div>
+      <p>Obrigado por compartilhar tanto amor!</p>
+    </div>
+  </div>
+  <div class="reading-hearts-trail">💕</div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<footer>
+  Feito com <span class="heart">❤️</span> para todos os apaixonados
+</footer>
+
+<script>
+  /* ============================================ */
+  /* ===== FLOATING HEARTS BG ===== */
+  /* ============================================ */
+  const heartsBg = document.getElementById('heartsBg');
+  const heartEmojis = ['❤️','💕','💖','💘','💝','🌹','✨'];
+  for (let i = 0; i < 20; i++) {
+    const h = document.createElement('div');
+    h.className = 'heart-float';
+    h.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+    h.style.left = Math.random() * 100 + '%';
+    h.style.animationDuration = (12 + Math.random() * 15) + 's';
+    h.style.animationDelay = (Math.random() * 15) + 's';
+    h.style.fontSize = (1 + Math.random() * 2.5) + 'rem';
+    heartsBg.appendChild(h);
+  }
+
+  /* ============================================ */
+  /* ===== STATE ===== */
+  /* ============================================ */
+  let stories = [];
+  let selectedMood = '';
+
+  function loadStories() {
+    try {
+      const saved = localStorage.getItem('amorstory_stories');
+      if (saved) stories = JSON.parse(saved);
+    } catch(e) { stories = []; }
+    renderStories();
+  }
+
+  function persist() {
+    localStorage.setItem('amorstory_stories', JSON.stringify(stories));
+  }
+
+  /* ============================================ */
+  /* ===== MOOD SELECTOR ===== */
+  /* ============================================ */
+  document.getElementById('moodSelector').addEventListener('click', (e) => {
+    const chip = e.target.closest('.mood-chip');
+    if (!chip) return;
+    document.querySelectorAll('.mood-chip').forEach(c => c.classList.remove('selected'));
+    if (selectedMood === chip.dataset.mood) {
+      selectedMood = '';
+    } else {
+      chip.classList.add('selected');
+      selectedMood = chip.dataset.mood;
+    }
+  });
+
+  /* ============================================ */
+  /* ===== CHAR COUNTER & INSERT ===== */
+  /* ============================================ */
+  const storyText = document.getElementById('storyText');
+  const charCount = document.getElementById('charCount');
+  storyText.addEventListener('input', () => {
+    charCount.textContent = storyText.value.length;
+  });
+
+  function insertText(text) {
+    const ta = storyText;
+    const start = ta.selectionStart;
+    const end = ta.selectionEnd;
+    const value = ta.value;
+    ta.value = value.slice(0, start) + text + value.slice(end);
+    ta.selectionStart = ta.selectionEnd = start + text.length;
+    ta.focus();
+    charCount.textContent = ta.value.length;
+  }
+
+  /* ============================================ */
+  /* ===== ANIMAÇÃO DE CRIAÇÃO ===== */
+  /* ============================================ */
+  function playCreationAnimation(callback) {
+    const overlay = document.getElementById('creationOverlay');
+    overlay.classList.add('active');
+
+    // Limpa animações antigas
+    overlay.querySelectorAll('.burst-heart, .confetti-heart, .sparkle').forEach(el => el.remove());
+
+    // 1. Explosão de corações do centro
+    const burstEmojis = ['❤️','💖','💘','💕','💝','🌹','✨','💗'];
+    for (let i = 0; i < 30; i++) {
+      setTimeout(() => {
+        const heart = document.createElement('div');
+        heart.className = 'burst-heart';
+        heart.textContent = burstEmojis[Math.floor(Math.random() * burstEmojis.length)];
+        const angle = (Math.PI * 2 * i) / 30 + Math.random() * 0.5;
+        const distance = 200 + Math.random() * 400;
+        heart.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
+        heart.style.setProperty('--ty', Math.sin(angle) * distance + 'px');
+        heart.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+        heart.style.fontSize = (1.5 + Math.random() * 2.5) + 'rem';
+        overlay.appendChild(heart);
+        setTimeout(() => heart.remove(), 2000);
+      }, i * 30);
+    }
+
+    // 2. Chuva de confete em forma de coração
+    for (let i = 0; i < 40; i++) {
+      setTimeout(() => {
+        const conf = document.createElement('div');
+        conf.className = 'confetti-heart';
+        conf.textContent = burstEmojis[Math.floor(Math.random() * burstEmojis.length)];
+        conf.style.left = Math.random() * 100 + '%';
+        conf.style.animationDuration = (2 + Math.random() * 2) + 's';
+        conf.style.fontSize = (1 + Math.random() * 1.5) + 'rem';
+        overlay.appendChild(conf);
+        setTimeout(() => conf.remove(), 4500);
+      }, Math.random() * 800);
+    }
+
+    // 3. Partículas brilhantes
+    for (let i = 0; i < 20; i++) {
+      setTimeout(() => {
+        const sp = document.createElement('div');
+        sp.className = 'sparkle';
+        sp.style.left = (30 + Math.random() * 40) + '%';
+        sp.style.top = (30 + Math.random() * 40) + '%';
+        sp.style.setProperty('--sx', (Math.random() * 200 - 100) + 'px');
+        sp.style.setProperty('--sy', (Math.random() * 200 - 100) + 'px');
+        overlay.appendChild(sp);
+        setTimeout(() => sp.remove(), 2200);
+      }, i * 50);
+    }
+
+    // Callback após animação
+    setTimeout(() => {
+      overlay.classList.remove('active');
+      if (callback) callback();
+    }, 2600);
+  }
+
+  /* ============================================ */
+  /* ===== SALVAR HISTÓRIA ===== */
+  /* ============================================ */
+  function saveStory() {
+    const title = document.getElementById('storyTitle').value.trim();
+    const text = document.getElementById('storyText').value.trim();
+    const author = document.getElementById('authorName').value.trim() || 'Anônimo';
+
+    if (!title) return showToast('❌ Adicione um título!');
+    if (!text) return showToast('❌ Escreva sua história!');
+    if (text.length < 20) return showToast('❌ A história está muito curta!');
+    if (!selectedMood) return showToast('❌ Escolha o clima da história!');
+
+    const story = {
+      id: Date.now(),
+      title, text, author,
+      mood: selectedMood,
+      date: new Date().toLocaleDateString('pt-BR'),
+      likes: 0,
+      liked: false,
+      sharedLink: generateShareLink()
+    };
+
+    stories.unshift(story);
+    persist();
+
+    // 🎬 TOCA ANIMAÇÃO DE CRIAÇÃO
+    playCreationAnimation(() => {
+      clearEditor();
+      renderStories();
+      // Pergunta se quer compartilhar
+      showSharePrompt(story.id);
+    });
+  }
+
+  /* ============================================ */
+  /* ===== GERAR LINK DE COMPARTILHAMENTO ===== */
+  /* ============================================ */
+  function generateShareLink() {
+    // Usa o hash da URL para compartilhar a história
+    // Vamos usar um ID base64 para o link
+    const baseUrl = window.location.origin + window.location.pathname;
+    return baseUrl;
+  }
+
+  function buildStoryLink(story) {
+    // Codifica a história em base64 para o link (permite compartilhar fora do localStorage)
+    const payload = {
+      t: story.title,
+      x: story.text,
+      a: story.author,
+      m: story.mood,
+      d: story.date
+    };
+    try {
+      const encoded = btoa(encodeURIComponent(JSON.stringify(payload)));
+      return `${window.location.origin}${window.location.pathname}#story=${encoded}`;
+    } catch(e) {
+      return generateShareLink();
+    }
+  }
+
+  function decodeStoryFromHash() {
+    const hash = window.location.hash;
+    if (!hash.startsWith('#story=')) return null;
+    try {
+      const encoded = hash.substring(7);
+      const decoded = JSON.parse(decodeURIComponent(atob(encoded)));
+      return {
+        title: decoded.t,
+        text: decoded.x,
+        author: decoded.a,
+        mood: decoded.m,
+        date: decoded.d,
+        fromLink: true
+      };
+    } catch(e) {
+      return null;
+    }
+  }
+
+  /* ============================================ */
+  /* ===== MOSTRAR PROMPT DE COMPARTILHAMENTO ===== */
+  /* ============================================ */
+  function showSharePrompt(storyId) {
+    const story = stories.find(s => s.id === storyId);
+    if (!story) return;
+
+    document.getElementById('modalBody').innerHTML = `
+      <div class="share-modal-content">
+        <div style="font-size:3rem;margin-bottom:0.5rem;">🎉</div>
+        <h2>Sua história está pronta!</h2>
+        <p style="color:#6b4a58;margin-bottom:0.5rem;">Agora compartilhe com o amor da sua vida 💕</p>
+
+        <div class="share-preview">
+          <div class="sp-mood">${story.mood}</div>
+          <div class="sp-title">${escapeHtml(story.title)}</div>
+          <div class="sp-author">Por ${escapeHtml(story.author)}</div>
+        </div>
+
+        <div class="share-link-box">
+          <input type="text" id="shareLinkInput" readonly value="${buildStoryLink(story)}">
+          <button class="btn btn-primary" onclick="copyShareLink()" style="padding:0.8rem 1.2rem;">📋</button>
+        </div>
+
+        <div class="share-buttons">
+          <button class="share-btn whatsapp" onclick="shareWhatsApp(${story.id})">
+            💬 Compartilhar no WhatsApp
+          </button>
+          <button class="share-btn instagram" onclick="shareInstagram(${story.id})">
+            📷 Compartilhar no Instagram
+          </button>
+          <button class="share-btn copy" onclick="copyShareLink()">
+            🔗 Copiar link
+          </button>
+          <button class="share-btn native" onclick="shareNative(${story.id})">
+            📤 Mais opções
+          </button>
+        </div>
+      </div>
+    `;
+    document.getElementById('modalOverlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function copyShareLink() {
+    const input = document.getElementById('shareLinkInput');
+    if (!input) return;
+    input.select();
+    input.setSelectionRange(0, 99999);
+    try {
+      navigator.clipboard.writeText(input.value).then(() => {
+        showToast('🔗 Link copiado! Cole no Instagram ou WhatsApp');
+      }).catch(() => {
+        document.execCommand('copy');
+        showToast('🔗 Link copiado!');
+      });
+    } catch(e) {
+      document.execCommand('copy');
+      showToast('🔗 Link copiado!');
+    }
+  }
+
+  function shareWhatsApp(storyId) {
+    const story = stories.find(s => s.id === storyId);
+    if (!story) return;
+    const link = buildStoryLink(story);
+    const text = `💕 Olha o que eu escrevi pra você:\n\n*${story.title}*\n\n${story.mood}\n\nLeia nossa história de amor aqui: ${link}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+  }
+
+  function shareInstagram(storyId) {
+    const story = stories.find(s => s.id === storyId);
+    if (!story) return;
+    const link = buildStoryLink(story);
+
+    // Instagram não permite compartilhar link direto via web, então copiamos
+    if (navigator.share) {
+      navigator.share({
+        title: story.title,
+        text: `💕 Leia nossa história de amor: ${story.title}`,
+        url: link
+      }).catch(() => {
+        copyToClipboardWithToast(link, '📷 Link copiado! Cole no seu story do Instagram 💕');
+      });
+    } else {
+      copyToClipboardWithToast(link, '📷 Link copiado! Cole no seu story do Instagram 💕');
+      setTimeout(() => {
+        showToast('💡 Dica: abra o Instagram e cole no seu story!');
+      }, 2500);
+    }
+  }
+
+  function shareNative(storyId) {
+    const story = stories.find(s => s.id === storyId);
+    if (!story) return;
+    const link = buildStoryLink(story);
+    if (navigator.share) {
+      navigator.share({
+        title: story.title,
+        text: `💕 Leia nossa história de amor: ${story.title}`,
+        url: link
+      }).catch(() => {});
+    } else {
+      copyToClipboardWithToast(link, '🔗 Link copiado!');
+    }
+  }
+
+  function copyToClipboardWithToast(text, msg) {
+    try {
+      navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(msg);
+      });
+    } catch(e) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(msg);
+    }
+  }
+
+  /* ============================================ */
+  /* ===== LIMPAR EDITOR ===== */
+  /* ============================================ */
+  function clearEditor() {
+    document.getElementById('storyTitle').value = '';
+    document.getElementById('storyText').value = '';
+    document.getElementById('authorName').value = '';
+    document.querySelectorAll('.mood-chip').forEach(c => c.classList.remove('selected'));
+    selectedMood = '';
+    charCount.textContent = '0';
+  }
+
+  /* ============================================ */
+  /* ===== RENDER STORIES ===== */
+  /* ============================================ */
+  function renderStories() {
+    const grid = document.getElementById('storiesGrid');
+    if (stories.length === 0) {
+      grid.innerHTML = `
+        <div class="empty-state">
+          <div class="big-heart">💝</div>
+          <p style="margin-top:1rem;font-size:1.1rem;">Nenhuma história ainda.<br>Seja o primeiro a compartilhar seu amor!</p>
+        </div>`;
+      return;
+    }
+
+    grid.innerHTML = stories.map(s => `
+      <div class="story-item" data-id="${s.id}">
+        <span class="story-mood">${s.mood}</span>
+        <h3>${escapeHtml(s.title)}</h3>
+        <p class="excerpt">${escapeHtml(s.text)}</p>
+        <div class="story-meta">
+          <span>✍️ ${escapeHtml(s.author)} · ${s.date}</span>
+          <div class="story-actions">
+            <button class="icon-btn" onclick="toggleLike(event, ${s.id})" title="Curtir">
+              ${s.liked ? '❤️' : '🤍'} ${s.likes}
+            </button>
+            <button class="icon-btn" onclick="openShareModal(event, ${s.id})" title="Compartilhar">🔗</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    grid.querySelectorAll('.story-item').forEach(item => {
+      item.addEventListener('click', (e) => {
+        if (e.target.closest('.icon-btn')) return;
+        openReadingMode(Number(item.dataset.id));
+      });
+    });
+  }
+
+  /* ============================================ */
+  /* ===== LIKE ===== */
+  /* ============================================ */
+  function toggleLike(e, id) {
+    e.stopPropagation();
+    const story = stories.find(s => s.id === id);
+    if (!story) return;
+    if (story.liked) { story.likes--; story.liked = false; }
+    else { story.likes++; story.liked = true; showToast('❤️ Você curtiu!'); }
+    persist();
+    renderStories();
+  }
+
+  /* ============================================ */
+  /* ===== COMPARTILHAR DE UM CARD ===== */
+  /* ============================================ */
+  function openShareModal(e, id) {
+    e.stopPropagation();
+    showSharePrompt(id);
+  }
+
+  /* ============================================ */
+  /* ===== MODO LEITURA ANIMADO ===== */
+  /* ============================================ */
+  function openReadingMode(id) {
+    const story = stories.find(s => s.id === id);
+    if (!story) return;
+    startReadingAnimation(story);
+  }
+
+  function startReadingAnimation(story) {
+    const mode = document.getElementById('storyReadingMode');
+    mode.classList.add('active');
+    document.body.style.overflow = 'hidden';
+
+    // Preenche dados
+    document.getElementById('readMood').textContent = story.mood;
+    document.getElementById('readTitle').textContent = story.title;
+    document.getElementById('readAuthor').textContent = `Por ${story.author} · ${story.date}`;
+    document.getElementById('readEnd').classList.remove('show');
+
+    // Texto letra por letra
+    const readTextEl = document.getElementById('readText');
+    readTextEl.innerHTML = '';
+    const text = story.text;
+    const chars = [];
+    for (let i = 0; i < text.length; i++) {
+      const span = document.createElement('span');
+      span.className = 'char';
+      span.textContent = text[i] === '\n' ? '\n' : text[i];
+      if (text[i] === '\n') span.style.display = 'block';
+      span.style.animationDelay = (i * 0.02) + 's';
+      readTextEl.appendChild(span);
+      chars.push(span);
+    }
+
+    // Estrelas no fundo
+    const starsEl = document.getElementById('readingStars');
+    starsEl.innerHTML = '';
+    for (let i = 0; i < 60; i++) {
+      const star = document.createElement('div');
+      star.className = 'reading-star';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.animationDelay = Math.random() * 3 + 's';
+      starsEl.appendChild(star);
+    }
+
+    // Pétalas caindo
+    const petalEmojis = ['🌸','🌹','💕','💖','✨'];
+    let petalInterval = setInterval(() => {
+      if (!mode.classList.contains('active')) { clearInterval(petalInterval); return; }
+      const petal = document.createElement('div');
+      petal.className = 'petal';
+      petal.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+      petal.style.left = Math.random() * 100 + '%';
+      petal.style.animationDuration = (4 + Math.random() * 4) + 's';
+      petal.style.fontSize = (1 + Math.random() * 1.5) + 'rem';
+      mode.appendChild(petal);
+      setTimeout(() => petal.remove(), 8000);
+    }, 400);
+
+    // Mostra "fim" após a animação do texto
+    const totalTime = text.length * 20 + 500;
+    setTimeout(() => {
+      document.getElementById('readEnd').classList.add('show');
+    }, totalTime);
+  }
+
+  function closeReadingMode() {
+    document.getElementById('storyReadingMode').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  /* ============================================ */
+  /* ===== MODAL PADRÃO ===== */
+  /* ============================================ */
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  function closeModalIfOutside(e) {
+    if (e.target.id === 'modalOverlay') closeModal();
+  }
+
+  /* ============================================ */
+  /* ===== HELPERS ===== */
+  /* ============================================ */
+  function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => toast.classList.remove('show'), 3000);
+  }
+
+  function scrollToGallery() {
+    document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function focusEditor() {
+    document.getElementById('storyTitle').focus();
+    document.getElementById('editor').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeModal();
+      closeReadingMode();
+    }
+  });
+
+  /* ============================================ */
+  /* ===== CARREGAMENTO DE HISTÓRIA VIA LINK ===== */
+  /* ============================================ */
+  function checkForSharedStory() {
+    const shared = decodeStoryFromHash();
+    if (!shared) return;
+
+    // Mostra banner
+    const banner = document.getElementById('sharedBannerContainer');
+    banner.innerHTML = `
+      <div class="shared-banner">
+        💌 Você recebeu uma história de amor especial!
+        <br><a onclick="playSharedStory()">Toque aqui para ler 💕</a>
+      </div>
+    `;
+
+    // Auto-abre após pequeno delay
+    setTimeout(() => playSharedStory(shared), 1500);
+    window._sharedStory = shared;
+  }
+
+  function playSharedStory(sharedArg) {
+    const shared = sharedArg || window._sharedStory;
+    if (!shared) return;
+    startReadingAnimation({
+      title: shared.title,
+      text: shared.text,
+      author: shared.author,
+      mood: shared.mood,
+      date: shared.date
+    });
+  }
+
+  /* ============================================ */
+  /* ===== INIT ===== */
+  /* ============================================ */
+  loadStories();
+  checkForSharedStory();
+
+  window.addEventListener('hashchange', checkForSharedStory);
+</script>
+
+</body>
+</html>
